@@ -1,7 +1,5 @@
-# 工作流的名称
 name: .NET WPF Build
 
-# 触发条件：在 push 到 main 分支，或者向 main 分支提 Pull Request 时触发
 on:
   push:
     branches: [ "main" ]
@@ -10,31 +8,22 @@ on:
 
 jobs:
   build:
-    # 运行环境：WPF项目必须在Windows环境下构建
     runs-on: windows-latest
 
     steps:
-    # 第一步：检出代码
-    # 使用一个预先配置好的 GitHub Action 来获取您的仓库代码
     - name: Checkout repository
       uses: actions/checkout@v3
 
-    # 第二步：设置 .NET 环境
-    # 使用另一个 Action 来安装指定版本的 .NET SDK
     - name: Setup .NET
       uses: actions/setup-dotnet@v3
       with:
-        # 请确保这里的版本号与您项目的目标框架版本一致或更高
-        dotnet-version: '8.0.x' 
+        dotnet-version: '8.0.x'
 
-    # 第三步：恢复 NuGet 依赖包
-    # - run 关键字表示直接执行命令行命令
-    # - 我们需要指定 .sln 文件的正确路径
+    # =================================================================
+    # == 关键改动：指定正确的解决方案文件路径和文件名 (.slnx)
+    # =================================================================
     - name: Restore dependencies
-      run: dotnet restore ./BearingDefectDetector/BearingDefectDetector.sln
+      run: dotnet restore ./BearingDefectDetector/BearingDefectDetector.slnx
 
-    # 第四步：编译项目
-    # --no-restore 表示不再重复恢复依赖包
-    # --configuration Release 表示以 Release 模式编译
     - name: Build
-      run: dotnet build ./BearingDefectDetector/BearingDefectDetector.sln --no-restore --configuration Release
+      run: dotnet build ./BearingDefectDetector/BearingDefectDetector.slnx --no-restore --configuration Release
