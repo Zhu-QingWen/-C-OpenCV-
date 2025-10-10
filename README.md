@@ -1,16 +1,19 @@
 # -C-OpenCV-
 独立设计并开发了一套模拟工业质检场景的上位机软件，旨在自动识别并标注轴承表面的常见缺陷（如划痕、污点）。
 
+
 ### 效果展示 🖼️
 
 | 输入 (Original Image) | 输出 (Processed Image with Detections) |
 | :---: | :---: |
-| ![原始轴承图像](轴承缺陷检测器/results/original.jpg) | ![处理后的轴承图像](轴承缺陷检测器/results/processed.jpg) |
+| ![原始轴承图像](BearingDefectDetector/results/original.jpg) | ![处理后的轴承图像](BearingDefectDetector/results/processed.jpg) |
 
 **检测报告 (Detection Report):**
 
 您可以点击链接查看由程序自动生成的详细PDF报告：
-➡️ **[查看 BearingDefectReport.pdf](轴承缺陷检测器/results/BearingDefectReport.pdf)**
+➡️ **[查看 BearingDefectReport.pdf](BearingDefectDetector/results/BearingDefectReport.pdf)**
+
+
 ## ✨ 功能特点
 - **图像加载**: 支持加载 JPG, PNG, BMP 等常见格式的轴承图像。
 - **缺陷检测**: 内置基于 OpenCV 的缺陷识别算法，能自动标记疑似缺陷区域。
