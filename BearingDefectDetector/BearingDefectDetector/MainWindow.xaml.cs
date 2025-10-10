@@ -134,7 +134,7 @@ namespace BearingDefectDetector
             using (Mat grayImage = new Mat())
             {
                 Cv2.CvtColor(processedImage, grayImage, ColorConversionCodes.BGR2GRAY);
-                Cv2.ConvertScaleAbs(grayImage, grayImage, 2, 0);
+                Cv2.ConvertScaleAbs(grayImage, grayImage, 1, 0);
                 using (Mat blurredImage = new Mat())
                 {
                     int kernelSize = (int)GaussianKernelSize.Value;
